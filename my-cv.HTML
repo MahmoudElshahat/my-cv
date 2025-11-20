@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Mahmoud Elshahat - PHP / Laravel Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-light: #e5e7eb;
+            --accent: #2563eb;
+            --accent-strong: #1d4ed8;
+            --accent-soft: rgba(37, 99, 235, 0.12);
+            --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.06);
+            --radius-lg: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #e5edff 0, #f3f4f6 48%, #f9fafb 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent-strong);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 14px 56px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 18px;
+            padding: 20px 18px 14px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .name-title h1 {
+            margin: 0;
+            font-size: 1.9rem;
+            letter-spacing: 0.03em;
+        }
+
+        .name-title h2 {
+            margin: 2px 0 0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .contact {
+            font-size: 0.9rem;
+            text-align: left; /* LEFT aligned */
+            min-width: 230px;
+        }
+
+        .contact div {
+            margin-bottom: 3px;
+            white-space: nowrap;
+        }
+
+        .contact span.label {
+            font-weight: 600;
+        }
+
+        nav {
+            margin-top: 14px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        nav a {
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            background: transparent;
+            transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+        }
+
+        nav a:hover {
+            background: rgba(243, 244, 246, 0.9);
+            border-color: var(--border-light);
+            transform: translateY(-1px);
+        }
+
+        nav a.active {
+            border-color: rgba(191, 219, 254, 1);
+            background: var(--accent-soft);
+            color: var(--accent-strong);
+        }
+
+        main {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .header-top {
+                align-items: flex-start;
+            }
+            .page {
+                padding: 18px 12px 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .name-title h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(229, 231, 235, 0.9);
+            border-radius: var(--radius-lg);
+            padding: 18px 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 25px rgba(148, 163, 184, 0.08);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(148, 163, 184, 0.12);
+        }
+
+        .card.section-focused {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.18), 0 18px 40px rgba(37, 99, 235, 0.12);
+        }
+
+        h3.section-title {
+            margin: 0 0 8px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-muted);
+        }
+
+        .section-body {
+            font-size: 0.94rem;
+        }
+
+        .summary-text {
+            margin: 0;
+        }
+
+        /* Experience timeline */
+        .timeline {
+            border-left: 1px solid var(--border-light);
+            margin-left: 3px;
+            padding-left: 14px;
+        }
+
+        .timeline-item {
+    margin-bottom: 14px;
+    position: relative;
+    padding-left: 10px;   /* ده اللى هيبعد العنوان عن الدائرة */
+}
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 4px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent-strong);
+            box-shadow: 0 0 0 3px rgba(191, 219, 254, 0.9);
+        }
+
+        .timeline-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .timeline-role {
+            font-weight: 600;
+        }
+
+        .timeline-company {
+            font-weight: 500;
+        }
+
+        .timeline-dates {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-location {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .timeline ul {
+    margin: 4px 0 0 0;
+    padding-left: 24px;   /* زوّدنا المسافة بين الخط والـ dot */
+}
+
+.timeline li {
+    margin-bottom: 2px;
+    padding-left: 2px;    /* بسيط عشان أول حرف يبعد عن الـ dot */
+}
+
+        /* Projects */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .project-item {
+            border-radius: 10px;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            padding: 10px 10px 9px;
+            background: linear-gradient(135deg, #ffffff 0, #f9fafb 55%, #ffffff 100%);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease, background 0.18s ease;
+        }
+
+        .project-item:hover {
+            border-color: rgba(191, 219, 254, 1);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(148, 163, 184, 0.18);
+            background: linear-gradient(135deg, #f9fafb 0, #ffffff 60%, #f9fafb 100%);
+        }
+
+        .project-name-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .project-name {
+            font-weight: 600;
+            color: var(--accent-strong);
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            margin: 4px 0 2px;
+        }
+
+        .project-tech {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .project-actions {
+            margin-top: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .btn-view {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(191, 219, 254, 1);
+            background: #eff6ff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent-strong);
+            text-decoration: none;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-view:hover {
+            background: #dbeafe;
+            border-color: var(--accent-strong);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+            text-decoration: none;
+        }
+
+        .btn-view span.chevron {
+            font-size: 0.9rem;
+        }
+
+        .project-url-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 7px;
+        }
+
+        .skill-group-title {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .skill-items {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Simple list */
+        .list-plain {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .list-plain li {
+            margin-bottom: 4px;
+        }
+
+        /* Back to top button */
+        #backToTop {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            padding: 7px 11px;
+            font-size: 0.78rem;
+            border-radius: 999px;
+            border: 1px solid rgba(209, 213, 219, 0.95);
+            background: rgba(255, 255, 255, 0.96);
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+            backdrop-filter: blur(6px);
+        }
+
+        #backToTop:hover {
+            background: #f3f4f6;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header>
+        <div class="header-top">
+            <div class="name-title">
+                <h1>Mahmoud Elshahat</h1>
+                <h2>Back-End PHP / Laravel Developer</h2>
+            </div>
+            <div class="contact">
+                <div><span class="label">Location:</span> Cairo, Egypt</div>
+                <div><span class="label">Phone:</span> <a href="tel:+201094743050">+20 109 474 3050</a></div>
+                <div><span class="label">Email:</span> <a href="mailto:mahmoud.elshahat302@gmail.com">mahmoud.elshahat302@gmail.com</a></div>
+                <div>
+                    <span class="label">LinkedIn:</span>
+                    <a href="https://www.linkedin.com/in/mahmoud-elshahat-333497190/" target="_blank" rel="noreferrer">
+                        /in/mahmoud-m-elshahat-333497190
+                    </a>
+                </div>
+                <div>
+                    <span class="label">GitHub:</span>
+                    <a href="https://github.com/MahmoudElshahat" target="_blank" rel="noreferrer">
+                        github.com/MahmoudElshahat
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#extra">Additional</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Left Column -->
+        <section>
+            <!-- About -->
+            <section id="about" class="card">
+                <h3 class="section-title">Profile</h3>
+                <div class="section-body">
+                    <p class="summary-text">
+                        Back-End PHP Developer with 3+ years of experience designing and developing scalable and efficient web applications.
+                        Proficient in PHP, Laravel, SQL, and Docker, with hands-on experience in ERP, HR, and e-commerce systems.
+                        I enjoy working in teams that value clean code, performance, and continuous improvement.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="card">
+                <h3 class="section-title">Professional Experience</h3>
+                <div class="section-body timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-role">Back-End PHP Developer</div>
+                                <div class="timeline-company">The Tailors Dev</div>
+                            </div>
+                            <div class="timeline-dates">Jul 2024 – Present</div>
+                        </div>
+                        <div class="timeline-location">Remote</div>
+                        <ul>
+                            <li>Leading back-end development on e-commerce platforms and APIs for mobile applications.</li>
+                            <li>Collaborating with cross-functional teams to ship robust and scalable solutions.</li>
+                            <li>Ensuring code quality, performance, and maintainability across the codebase.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-role">Back-End PHP Developer</div>
+                                <div class="timeline-company">Chema Foam Group</div>
+                            </div>
+                            <div class="timeline-dates">Jan 2023 – Jun 2024</div>
+                        </div>
+                        <div class="timeline-location">Egypt</div>
+                        <ul>
+                            <li>Developed and maintained an internal ERP system to enhance business operations.</li>
+                            <li>Implemented NCR application for efficient issue tracking and follow-up.</li>
+                            <li>Designed and deployed HR systems to manage employees’ data and workflows.</li>
+                            <li>Built dashboards integrated with Microsoft Dynamics for better decision-making.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-role">Back-End PHP Developer (Training)</div>
+                                <div class="timeline-company">Information Technology Institute (ITI)</div>
+                            </div>
+                            <div class="timeline-dates">Aug 2022 – Dec 2022</div>
+                        </div>
+                        <ul>
+                            <li>Completed full-stack track focusing on PHP, Laravel, and React.js.</li>
+                            <li>Built Pharmacy Management and Restaurant Management Systems as practical projects.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-role">Back-End PHP Developer</div>
+                                <div class="timeline-company">Viducan</div>
+                            </div>
+                            <div class="timeline-dates">Jan 2022 – Jul 2022</div>
+                        </div>
+                        <ul>
+                            <li>Developed back-end for an e-commerce application.</li>
+                            <li>Implemented features for an e-learning platform to improve learning experience.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section id="projects" class="card">
+                <h3 class="section-title">Selected Projects</h3>
+                <div class="section-body">
+                    <div class="projects-list">
+                        <!-- Reordered: most recent / important first -->
+
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">fiftylanguages.com</div>
+                                <div class="project-tech">PHP, Laravel, MySQL, React, Inertia</div>
+                            </div>
+                            <p class="project-desc">
+                                Companion domain for 50languages platform with language courses, vocabulary builders, and practice tools.
+                            </p>
+                            <div class="project-actions">
+                                <a class="btn-view" href="https://fiftylanguages.com" target="_blank" rel="noreferrer">
+                                    View project <span class="chevron">↗</span>
+                                </a>
+                                <span class="project-url-text">https://fiftylanguages.com</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">50languages.com</div>
+                                <div class="project-tech">PHP, Laravel, MySQL, React, Inertia</div>
+                            </div>
+                            <p class="project-desc">
+                                Multilingual language-learning platform offering phrases, audio, and structured lessons in many languages.
+                            </p>
+                            <div class="project-actions">
+                                <a class="btn-view" href="https://50languages.com" target="_blank" rel="noreferrer">
+                                    View project <span class="chevron">↗</span>
+                                </a>
+                                <span class="project-url-text">https://50languages.com</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">Mepras Website</div>
+                                <div class="project-tech">PHP, Laravel, MySQL</div>
+                            </div>
+                            <p class="project-desc">
+                                Company website presenting services, products, and contact information with a simple admin panel.
+                            </p>
+                            <div class="project-actions">
+                                <a class="btn-view" href="https://mepras.com/" target="_blank" rel="noreferrer">
+                                    View project <span class="chevron">↗</span>
+                                </a>
+                                <span class="project-url-text">https://mepras.com/</span>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">Chema Foam Group Website</div>
+                                <div class="project-tech">PHP, Laravel, MySQL</div>
+                            </div>
+                            <p class="project-desc">
+                                Corporate website to showcase Chema Foam Group products and services with multilingual support.
+                            </p>
+                            <div class="project-actions">
+                                <a class="btn-view" href="https://chema-foam.com/" target="_blank" rel="noreferrer">
+                                    View project <span class="chevron">↗</span>
+                                </a>
+                                <span class="project-url-text">https://chema-foam.com/en</span>
+                            </div>
+                        </div>
+
+
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">UniPower Egypt</div>
+                                <div class="project-tech">PHP, Laravel, MySQL</div>
+                            </div>
+                            <p class="project-desc">
+                                Corporate website for UniPower Egypt to present solutions, projects, and contact channels.
+                            </p>
+                            <div class="project-actions">
+                                <a class="btn-view" href="https://www.unipower-egypt.com/" target="_blank" rel="noreferrer">
+                                    View project <span class="chevron">↗</span>
+                                </a>
+                                <span class="project-url-text">https://www.unipower-egypt.com/</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">Brands For Less Egypt</div>
+                                <div class="project-tech">PHP, Laravel, MySQL</div>
+                            </div>
+                            <p class="project-desc">
+                                E-commerce platform for fashion products in Egypt with categories, offers, and order flow.
+                            </p>
+                            <div class="project-actions">
+                                <a class="btn-view" href="https://brandsforlessegypt.com/" target="_blank" rel="noreferrer">
+                                    View project <span class="chevron">↗</span>
+                                </a>
+                                <span class="project-url-text">https://brandsforlessegypt.com/</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">Sheikh Attaren E-Commerce</div>
+                                <div class="project-tech">PHP, Laravel, MySQL</div>
+                            </div>
+                            <p class="project-desc">
+                                Online store for perfumes and related products with product catalog, cart, and order management.
+                            </p>
+                            <div class="project-actions">
+                                <a class="btn-view" href="https://shiekhattaren.com/" target="_blank" rel="noreferrer">
+                                    View project <span class="chevron">↗</span>
+                                </a>
+                                <span class="project-url-text">https://shiekhattaren.com/</span>
+                            </div>
+                        </div>
+
+                        
+
+                        
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">Internal ERP & HR Systems</div>
+                                <div class="project-tech">PHP, Laravel, MySQL, REST APIs</div>
+                            </div>
+                            <p class="project-desc">
+                                Custom modules for ERP, HR, and NCR tracking to streamline internal operations at Chema Foam Group.
+                            </p>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">Restaurant Management System</div>
+                                <div class="project-tech">PHP, Laravel, MySQL</div>
+                            </div>
+                            <p class="project-desc">
+                                Full restaurant flow management: orders, menus, tables, and reporting as part of ITI training.
+                            </p>
+                        </div>
+
+                        <div class="project-item">
+                            <div class="project-name-row">
+                                <div class="project-name">Pharmacy Management System</div>
+                                <div class="project-tech">PHP, Laravel, MySQL</div>
+                            </div>
+                            <p class="project-desc">
+                                A training project at ITI to manage pharmacy inventory, sales, and prescriptions with role-based access.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Right Column -->
+        <section>
+            <!-- Skills -->
+            <section id="skills" class="card">
+                <h3 class="section-title">Technical Skills</h3>
+                <div class="section-body skills-grid">
+                    <div>
+                        <div class="skill-group-title">Back-End</div>
+                        <div class="skill-items">
+                            PHP, Laravel, OOP, REST APIs, SQL, MySQL, Docker, Composer, Git
+                        </div>
+                    </div>
+                    <div>
+                        <div class="skill-group-title">Front-End</div>
+                        <div class="skill-items">
+                            React.js, Inertia.js, JavaScript, Tailwind CSS, Bootstrap, HTML5, CSS3
+                        </div>
+                    </div>
+                    <div>
+                        <div class="skill-group-title">Tools & Practices</div>
+                        <div class="skill-items">
+                            Git & GitHub, Linux basics, API integration, clean code, code review, debugging.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section id="education" class="card">
+                <h3 class="section-title">Education & Certifications</h3>
+                <div class="section-body">
+                    <ul class="list-plain">
+                        <li>
+                            <strong>PHP Intensive Training Program</strong> – ITI (2022)
+                        </li>
+                        <li>
+                            <strong>Certified Docker Specialist</strong> – Udemy (2022)
+                        </li>
+                        <li>
+                            <strong>Bachelor of Law</strong> – Benha University, Egypt (2020)
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Additional info -->
+            <section id="extra" class="card">
+                <h3 class="section-title">Additional Information</h3>
+                <div class="section-body">
+                    <ul class="list-plain">
+                        <li><strong>Date of Birth:</strong> Jan 1, 1997</li>
+                        <li><strong>Military Status:</strong> Exempted</li>
+                        <li><strong>Languages:</strong> Arabic (Native), English (Conversation level)</li>
+                    </ul>
+                </div>
+            </section>
+        </section>
+    </main>
+</div>
+
+<button id="backToTop" type="button">Back to top</button>
+
+<script>
+    // Helper: focus a section with border highlight
+    function setSectionFocus(targetEl) {
+        var cards = document.querySelectorAll("main section.card");
+        cards.forEach(function (card) {
+            card.classList.remove("section-focused");
+        });
+        if (targetEl && targetEl.classList.contains("card")) {
+            targetEl.classList.add("section-focused");
+        }
+    }
+
+    // Smooth scroll for nav links + focus style
+    document.querySelectorAll("nav a[href^='#']").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            var targetId = this.getAttribute("href").slice(1);
+            var target = document.getElementById(targetId);
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 90,
+                    behavior: "smooth"
+                });
+                setSectionFocus(target);
+            }
+        });
+    });
+
+    // Highlight active nav item + back to top button + auto focus while scrolling
+    var sections = ["about", "experience", "projects", "skills", "education", "extra"];
+    var navLinks = document.querySelectorAll("nav a");
+    var backToTop = document.getElementById("backToTop");
+
+    function onScroll() {
+        var scrollPos = window.scrollY || window.pageYOffset;
+        var focusedSection = null;
+
+        sections.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            var offsetTop = el.offsetTop - 120;
+            var offsetBottom = offsetTop + el.offsetHeight;
+
+            if (scrollPos >= offsetTop && scrollPos < offsetBottom) {
+                navLinks.forEach(function (lnk) {
+                    lnk.classList.toggle("active", lnk.getAttribute("href") === "#" + id);
+                });
+                focusedSection = el;
+            }
+        });
+
+        if (focusedSection) {
+            setSectionFocus(focusedSection);
+        }
+
+        if (scrollPos > 250) {
+            backToTop.style.display = "block";
+        } else {
+            backToTop.style.display = "none";
+        }
+    }
+
+    window.addEventListener("scroll", onScroll);
+
+    backToTop.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+</script>
+</body>
+</html>
+
